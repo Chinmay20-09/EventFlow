@@ -6,18 +6,89 @@ Nothing changes in the live environment without an operator approving it.
 
 ---
 
-## Running locally
+## Reproduce the project locally
 
-From the repository root, run:
+The repository contains two independent Node.js frontends and a Python API. Install each
+application from its committed dependency manifest (the Node.js apps also have lockfiles).
+Use Node.js 22.13 or newer and Python 3.10 or newer.
+
+### Install dependencies
+
+From the repository root:
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm ci --prefix frontend-ideal
 ```
 
-This starts the Vite frontend at <http://localhost:5173> and the FastAPI backend at <http://localhost:8000>. Frontend requests to `/api` are proxied to the backend. The login screen checks backend health and authenticates through the backend API.
+Create the backend virtual environment and install its dependencies.
 
-The backend requires `backend/.venv` with `backend/requirements.txt` installed and a configured `backend/.env` (copy `backend/.env.example` and set `DATABASE_URL` to a reachable PostgreSQL database). Set `API_PORT` before `npm run dev` to use a different backend port; the Vite proxy follows that setting.
+Windows (PowerShell):
+
+```powershell
+py -3 -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+```
+
+Create local configuration files from the examples only when they do not already exist.
+On Windows (PowerShell):
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+if (!(Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+if (!(Test-Path frontend-ideal\.env.local)) {
+  Copy-Item frontend-ideal\.env.local.example frontend-ideal\.env.local
+}
+```
+
+On macOS/Linux:
+
+```bash
+[ -f .env ] || cp .env.example .env
+[ -f backend/.env ] || cp backend/.env.example backend/.env
+[ -f frontend-ideal/.env.local ] || cp frontend-ideal/.env.local.example frontend-ideal/.env.local
+```
+
+These local files are ignored by Git; the examples are safe templates. The backend template
+uses SQLite, which is created automatically at `backend/eventflow.db`, so a separate database
+server is not needed for local development. PostgreSQL can be used by changing `DATABASE_URL`
+in `backend/.env`. Set a generated `SECRET_KEY` there if you need to sign in through the API
+(generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`).
+
+### Run the applications
+
+From the repository root, run `npm run dev` to start the Vite dashboard at
+<http://localhost:5173> and the FastAPI backend at <http://localhost:8000>. Requests to `/api`
+are proxied to the backend. Set `API_PORT` before startup to use another backend port.
+
+To run the Next.js operator console, start a separate terminal:
+
+```bash
+npm run dev --prefix frontend-ideal
+```
+
+It runs at <http://localhost:3000>. Google Maps, traffic tiles, and orchestrator/live-update
+integrations require their own optional credentials or service URLs in `.env`; the examples
+document the supported variables. Missing external services do not prevent local startup.
+
+### Run the tests
+
+```bash
+npm run test:unit
+npm --prefix frontend-ideal test
+```
+
+For the API tests, activate the backend virtual environment and run `python -m pytest` from
+`backend/` (on Windows: `.\.venv\Scripts\Activate.ps1`; on macOS/Linux:
+`source .venv/bin/activate`). `npm run test` also runs the frontend-ideal integration flow
+described below.
 
 ## Environment and API keys
 

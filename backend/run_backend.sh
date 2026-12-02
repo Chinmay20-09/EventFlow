@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# EventFlow P3 — run the FastAPI backend against PostgreSQL
+# EventFlow P3 — run the FastAPI backend
 #
 # Usage:
 #   bash backend/run_backend.sh              # normal start (reads backend/.env)
@@ -9,8 +9,8 @@
 #
 # What it does:
 #   1. Uses the backend virtualenv (backend/.venv)
-#   2. Pre-flight check: DATABASE_URL configured + PostgreSQL reachable
-#      (SELECT 1 — never prints the password)
+#   2. Pre-flight check: DATABASE_URL configured + database reachable
+#      (SELECT 1 — never prints credentials)
 #   3. Starts uvicorn; the app itself loads backend/.env and creates tables
 #      at startup (app.main lifespan → Base.metadata.create_all)
 # ============================================================================
@@ -37,12 +37,10 @@ else
   exit 1
 fi
 
-# --- 2. Pre-flight: config + PostgreSQL connectivity (SELECT 1) --------------
-# Prints host/port/db/user for diagnosis but NEVER the password or full DSN.
+# --- 2. Pre-flight: config + database connectivity (SELECT 1) ----------------
 "$PY" - <<'PYEOF'
-from urllib.parse import urlsplit
-
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 
 from app.core.config import settings
 
@@ -52,22 +50,22 @@ if not settings.database_url:
         "       Copy backend/.env.example to backend/.env and set DATABASE_URL."
     )
 
-p = urlsplit(settings.database_url)
-print(
-    f"==> PostgreSQL target: {p.hostname}:{p.port or 5432}/{p.path.lstrip('/')}"
-    f" (user: {p.username})"
+url = make_url(settings.database_url)
+print(f"==> Database target: {url.get_backend_name()}")
+kwargs = (
+    {"connect_args": {"connect_timeout": 5}}
+    if url.get_backend_name() == "postgresql"
+    else {}
 )
-
-kwargs = {"connect_args": {"connect_timeout": 5}} if p.scheme.startswith("postgres") else {}
 try:
     engine = create_engine(settings.database_url, **kwargs)
     with engine.connect() as conn:
         conn.execute(text("SELECT 1"))
 except Exception as exc:
-    print(f"==> PostgreSQL: FAILED ({type(exc).__name__})")
-    print("    Is PostgreSQL running and reachable? Check DATABASE_URL in backend/.env.")
+    print(f"==> Database: FAILED ({type(exc).__name__})")
+    print("    Check DATABASE_URL in backend/.env and ensure the database is available.")
     raise SystemExit(1)
-print("==> PostgreSQL: OK (SELECT 1 passed)")
+print("==> Database: OK (SELECT 1 passed)")
 PYEOF
 
 # --- 3. Start the API ---------------------------------------------------------

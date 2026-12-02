@@ -1,0 +1,43 @@
+# Node dependencies and generated output
+node_modules/
+.next/
+.vercel/
+out/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python environments, bytecode, and test caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+htmlcov/
+
+# Local configuration, credentials, and runtime data
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.db
+*.sqlite
+*.sqlite3
+.eventflow-local/
+.p3-queue.jsonl
+.freebuff/
+
+# Logs and local editor state
+*.log
+.vscode/ai-provenance.jsonl
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
