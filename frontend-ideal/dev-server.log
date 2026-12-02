@@ -1,0 +1,69 @@
+
+> eventflow-local@0.1.0 dev
+> next dev --webpack
+
+▲ Next.js 16.3.4 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.2:3000
+- Environments: .env.local
+✓ Ready in 1326ms
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Eventflow\package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Eventflow\frontend-ideal\package-lock.json
+
+✓ Running next.config.ts took 286ms
+
+○ Compiling / ...
+ GET / 307 in 16.0s (next.js: 15.7s, application-code: 298ms)
+ GET /live-map 307 in 2.1s (next.js: 1924ms, application-code: 199ms)
+ GET /admin 200 in 2.5s (next.js: 2.3s, application-code: 141ms)
+ GET /sandbox 307 in 1486ms (next.js: 1376ms, application-code: 110ms)
+ GET /ai-sandbox 307 in 1585ms (next.js: 1399ms, application-code: 186ms)
+ GET /updates 307 in 1395ms (next.js: 1293ms, application-code: 102ms)
+ GET /reports 307 in 1344ms (next.js: 1237ms, application-code: 107ms)
+○ Compiling /api/map-config ...
+ GET /api/map-config 200 in 5.8s (next.js: 5.8s, application-code: 37ms)
+ GET / 307 in 512ms (next.js: 63ms, application-code: 449ms)
+ GET /api/map-config 200 in 19ms (next.js: 7ms, application-code: 13ms)
+ POST /api/auth 200 in 1933ms (next.js: 1828ms, application-code: 105ms)
+ GET /api/auth 200 in 24ms (next.js: 12ms, application-code: 12ms)
+○ Compiling / ...
+ GET / 307 in 5.4s (next.js: 5.2s, application-code: 181ms)
+ POST /api/event 200 in 2.0s (next.js: 1180ms, application-code: 820ms)
+ GET /api/event 200 in 22ms (next.js: 6ms, application-code: 16ms)
+ GET /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/graph 200 in 2.5s (next.js: 2.4s, application-code: 79ms)
+ GET /api/event 200 in 22ms (next.js: 9ms, application-code: 13ms)
+ POST /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/location 200 in 57ms (next.js: 18ms, application-code: 39ms)
+ POST /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/location 409 in 15ms (next.js: 3ms, application-code: 13ms)
+ POST /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/nodes 200 in 21ms (next.js: 3ms, application-code: 18ms)
+ GET /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/graph 200 in 54ms (next.js: 5ms, application-code: 50ms)
+ POST /api/events/a68da2f8-7549-4fe4-ad4f-6c0e27efe822/edges 503 in 19ms (next.js: 3ms, application-code: 16ms)
+ POST /api/auth 200 in 112ms (next.js: 11ms, application-code: 102ms)
+ POST /api/admin 200 in 1298ms (next.js: 1266ms, application-code: 33ms)
+ GET /api/auth 200 in 38ms (next.js: 13ms, application-code: 25ms)
+ GET /api/auth 200 in 587ms (next.js: 539ms, application-code: 48ms)
+ GET /api/auth 200 in 15ms (next.js: 3ms, application-code: 12ms)
+○ Compiling / ...
+ GET / 307 in 5.5s (next.js: 5.3s, application-code: 170ms)
+ GET /admin 200 in 3.0s (next.js: 2.8s, application-code: 167ms)
+ GET /api/auth 200 in 38ms (next.js: 8ms, application-code: 30ms)
+ GET /api/map-config 200 in 940ms (next.js: 925ms, application-code: 15ms)
+ GET /api/event 401 in 1081ms (next.js: 1049ms, application-code: 33ms)
+ POST /api/event 403 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/admin 401 in 879ms (next.js: 862ms, application-code: 17ms)
+ GET /live-map 307 in 1562ms (next.js: 1448ms, application-code: 114ms)
+ POST /api/auth 200 in 72ms (next.js: 4ms, application-code: 68ms)
+ GET /api/auth 200 in 16ms (next.js: 4ms, application-code: 13ms)
+ GET /api/admin 200 in 28ms (next.js: 6ms, application-code: 22ms)
+ GET /admin 200 in 519ms (next.js: 8ms, application-code: 511ms)
+ GET / 307 in 170ms (next.js: 14ms, application-code: 156ms)
+ GET /live-map 200 in 96ms (next.js: 7ms, application-code: 89ms)
+ POST /api/auth 401 in 68ms (next.js: 3ms, application-code: 66ms)
+ POST /api/auth 200 in 14ms (next.js: 2ms, application-code: 12ms)
+ GET /api/auth 200 in 10ms (next.js: 3ms, application-code: 8ms)
+ GET /live-map 307 in 74ms (next.js: 7ms, application-code: 67ms)
+ GET /api/auth 200 in 19ms (next.js: 3ms, application-code: 15ms)
+[?25h
